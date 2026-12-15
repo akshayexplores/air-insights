@@ -14,6 +14,7 @@ final class Health: ObservableObject {
     private let hrv = HKObjectType.quantityType(forIdentifier: .heartRateVariabilitySDNN)!
     private let heart = HKObjectType.quantityType(forIdentifier: .heartRate)!
     private let exercise = HKObjectType.workoutType()
+    private let cardioFitness = HKObjectType.quantityType(forIdentifier: .vo2Max)!
 
     func refresh(request: Bool = false) async {
         guard !busy, request || connected else { return }
@@ -23,7 +24,7 @@ final class Health: ObservableObject {
         issue = nil
         do {
             if request {
-                let types: Set<HKObjectType> = [sleep, pulse, hrv, heart, exercise]
+                let types: Set<HKObjectType> = [sleep, pulse, hrv, heart, exercise, cardioFitness]
                 try await store.requestAuthorization(toShare: [], read: types)
                 connected = true
                 UserDefaults.standard.set(true, forKey: "requested")
@@ -54,6 +55,13 @@ final class Health: ObservableObject {
             let resting = average(await fetch(pulse), unit: bpm)
             let variability = average(await fetch(hrv), unit: .secondUnit(with: .milli))
             let rates = average(await fetch(heart), unit: bpm, byMinute: true)
+            let unit = HKUnit.literUnit(with: .milli).unitDivided(by: .gramUnit(with: .kilo))
+                .unitDivided(by: .minute())
+            let vo2Samples = await fetch(cardioFitness).compactMap { item -> (Date, Double)? in
+                guard let sample = item as? HKQuantitySample, sample.quantity.is(compatibleWith: unit) else { return nil }
+                return (sample.startDate, sample.quantity.doubleValue(for: unit))
+            }
+            let vo2 = VO2Window(vo2Samples, through: end)
             let workouts = await fetch(exercise).compactMap { item -> Workout? in
                 guard let workout = item as? HKWorkout else { return nil }
                 let title: String
@@ -72,9 +80,9 @@ final class Health: ObservableObject {
                                duration: workout.duration, km: distance.map { $0 / 1000 })
             }
             metrics = Metrics(sleep: Night.byDay(stages), pulse: resting, hrv: variability, minutes: rates,
-                              workouts: workouts.sorted { $0.start > $1.start })
+                              workouts: workouts.sorted { $0.start > $1.start }, vo2: vo2)
             if missing { issue = "Some readings could not be loaded. Unlock your iPhone and refresh." }
-            else if stages.isEmpty && resting.isEmpty && rates.isEmpty && variability.isEmpty && workouts.isEmpty {
+            else if stages.isEmpty && resting.isEmpty && rates.isEmpty && variability.isEmpty && workouts.isEmpty && vo2.days == 0 {
                 issue = "No readings shared. Check your sources and access in Apple Health."
             }
         } catch { issue = "Could not connect. Check Apple Health permissions." }

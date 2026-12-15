@@ -124,6 +124,7 @@ struct Metrics {
     var hrv: [Date: Double] = [:]
     var minutes: [Date: Double] = [:]
     var workouts: [Workout] = []
+    var vo2 = VO2Window()
 
     static func baseline(_ values: [Date: Double], date: Date) -> Double? {
         let window = (1...14).compactMap { values[date.day.shifted(-$0)] }

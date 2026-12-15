@@ -101,3 +101,58 @@ extension MetricsTests {
         XCTAssertEqual(scores.sparseStrain,true)
     }
 }
+
+extension MetricsTests {
+    func testVO2UsesThreeDistinctRecentDatesAndIgnoresInvalidValues() {
+        let now = today.addingTimeInterval(4200)
+        var samples: [(Date, Double)] = [
+            (today, 31), (today, 39), (today.shifted(-1), 38),
+            (today.shifted(-28), 50), (today.shifted(-2), -1),
+            (today.shifted(-3), 0), (today.shifted(-4), .nan),
+            (today.shifted(-5), .infinity), (now.addingTimeInterval(1), 60)
+        ]
+        let partial = VO2Window(samples, through: now)
+        XCTAssertEqual(partial.days, 2)
+        XCTAssertNil(partial.median)
+        samples.append((today.shifted(-27), 26))
+        let eligible = VO2Window(samples, through: now)
+        XCTAssertEqual(eligible.days, 3)
+        XCTAssertEqual(eligible.median, 35)
+    }
+
+    func testVO2DailyMedianPreventsHighFrequencyDaysFromDominating() {
+        var samples: [(Date, Double)] = (0..<15).map { _ in (today, 20.0) }
+        samples += [(today.shifted(-1), 36), (today.shifted(-2), 40), (today.shifted(-3), 45)]
+        XCTAssertEqual(VO2Window(samples, through: today).median, 38)
+    }
+
+    func testFitnessReferenceMediansAndOlderTies() {
+        for reference in FitnessReference.allCases {
+            for index in 0..<6 {
+                let x = reference.medians[index]
+                XCTAssertEqual(reference.band(for:x), .decade(20 + 10*index))
+                if index < 5 {
+                    let mid = (x + reference.medians[index+1])/2
+                    XCTAssertEqual(reference.band(for:mid), .decade(30 + 10*index))
+                    XCTAssertEqual(reference.band(for:mid + 0.01), .decade(20 + 10*index))
+                }
+            }
+        }
+        XCTAssertEqual(FitnessReference.women.band(for: 34), .decade(20))
+        XCTAssertEqual(FitnessReference.men.band(for: 34), .decade(50))
+        XCTAssertEqual(FitnessReference.men.band(for: 45.2), .decade(30))
+    }
+
+    func testFitnessLimitsAndOptionalProfile() {
+        XCTAssertNil(FitnessProfile(age:19,reference:.men))
+        XCTAssertNil(FitnessProfile(age:80,reference:.women))
+        XCTAssertEqual(FitnessProfile(age:20,reference:.women)?.age,20)
+        XCTAssertEqual(FitnessProfile(age:79,reference:.men)?.age,79)
+        XCTAssertEqual(FitnessReference.men.band(for: 48.1), .above)
+        XCTAssertEqual(FitnessReference.men.band(for: 24.3), .below)
+        XCTAssertEqual(FitnessReference.women.band(for: 37.7), .above)
+        XCTAssertEqual(FitnessReference.women.band(for: 18.2), .below)
+        XCTAssertNil(FitnessReference.women.band(for: 0))
+        XCTAssertNil(FitnessReference.men.band(for: .nan))
+    }
+}

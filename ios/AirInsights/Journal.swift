@@ -9,6 +9,7 @@ struct Entry: Codable {
 struct Diary: Codable {
     var entries:[String:Entry] = [:]
     var goals:[String:String] = [:]
+    var fitness: FitnessProfile?
 }
 
 @MainActor
@@ -31,6 +32,7 @@ final class Journal: ObservableObject {
         save()
     }
     func goal(_ name:String,_ value:String) { data.goals[name] = value; save() }
+    func setFitness(_ profile: FitnessProfile?) { data.fitness = profile; save() }
     private func save() {
         do {
             var dir = folder

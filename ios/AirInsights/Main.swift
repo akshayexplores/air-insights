@@ -199,6 +199,7 @@ struct Insights: View {
                         }
                     }
                 }
+                FitnessCard(window:m.vo2)
                 Text("Workouts").font(.title2)
                 let workouts = m.workouts.filter { $0.start.day == date.day }
                 if workouts.isEmpty { Text("No workouts shared").foregroundStyle(.secondary) }

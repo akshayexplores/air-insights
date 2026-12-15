@@ -39,8 +39,16 @@ The Swift package contains only the analytics tests. The Xcode project includes 
 - Train includes a 20-minute routine for calisthenics, running and football with beginner, moderate and advanced interval lengths. Leaving the foreground pauses the timer. Skipped work intervals do not count toward the streak. Calendar shows one completed session per day.
 - Tap a daily habit to see its definition, set the expected answer and record Yes or No. Clear removes that date’s answer. Expectations apply across dates.
 
+## Fitness age
+
+Open **Insights → Fitness age → Set up**. Saving your current age (20–79) and a reference group (Men or Women) is optional. The profile stays in the protected local journal. Use Edit to update your age or clear both fields. Clearing the profile leaves Apple Health records untouched.
+
+Give Air Insights read access to VO₂ max in Apple Health. If you installed an earlier build, choose **Connect Apple Health** again to request this additional type. The app passively uses existing measurements. It requires at least three distinct dates with positive, finite VO₂ max readings in the last 28 local dates through today. A missing result can mean insufficient samples or withheld access. Each day contributes its median, and the comparison uses the median of those daily values.
+
+The card compares your recorded age with the decade whose VO₂ max median is nearest, using the sex-specific 50th percentiles in [FRIEND 2015, Table 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC4919021/). Ties go to the older group. Values outside the reference medians show “Above 20s median” or “Below 70s median.” This US treadmill study provides an approximate fitness reference. Wearable estimates can differ from lab measurements. The result does not measure biological age.
+
 ## Privacy and current limits
 
 The app reads up to 28 prior days plus today. HealthKit samples stay in memory. There is no account, network client, analytics SDK or HealthKit write operation. The local journal uses file protection and is excluded from backup. App preferences store sport, interval level, sleep goal and whether Health access has been requested. Deleting the app removes its local log.
 
-This initial iOS implementation has a smaller scope than Android. It does not include Android widgets, custom exercise substitutions, the lab age calculator or background refresh. Verify HealthKit permissions and actual data on an iPhone before distribution.
+This initial iOS implementation has a smaller scope than Android. It does not include Android widgets, custom exercise substitutions or background refresh. Verify HealthKit permissions and actual data on an iPhone before distribution.
