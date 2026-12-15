@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Air Insights — Sleep, recovery and training without a subscription</title>
+<meta name="description" content="Read your sleep stages, recovery and daily strain. Track habits and start a 20-minute workout. Free, open-source and local to your phone.">
+<meta name="theme-color" content="#10191f">
+<link rel="canonical" href="https://air-insights.gigglyoffer6.chatgpt.site/">
+<meta property="og:title" content="Air Insights — Wake up with a plan">
+<meta property="og:description" content="Sleep, recovery and training insights without a subscription. Free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://air-insights.gigglyoffer6.chatgpt.site/">
+<meta property="og:image" content="https://air-insights.gigglyoffer6.chatgpt.site/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="hero" id="home">
+<img class="scene" src="assets/ridge.webp" alt="" fetchpriority="high">
+<header class="wrap">
+<a href="#home" class="brand"><img width="42" height="42" src="assets/icon.png" alt="">Air Insights</a>
+<nav aria-label="Main menu"><a href="#tour">Explore</a><a href="#get">Downloads</a><a href="#questions">FAQ</a><a href="https://github.com/akshayexplores/air-insights">GitHub</a></nav>
+</header>
+<main class="wrap intro" id="main">
+<div class="pitch">
+<h1>Wake up<br><em>with a plan.</em></h1>
+<p>See how you slept, how well you recovered and how hard to train today. Turn the health data on your phone into a daily routine.</p>
+<div class="actions"><a class="cta" href="#get">Get Air Insights</a><a class="textlink" href="#tour">Explore the app</a></div>
+<p class="fine"><svg><use href="#lock"/></svg>On your device. No account. No subscription.</p>
+</div>
+<div class="demo">
+<div class="phone"><img src="assets/today.webp" alt="Android Today screen with recovery, sleep, strain and a readiness arc against a mountain sunrise. Sample readings." width="780" height="1688" fetchpriority="high" id="day"></div>
+<div class="switcher" aria-label="Daily scenes" role="group">
+<button type="button" aria-label="Previous scene" id="prev">Prev</button>
+<span id="sceneLabel" aria-live="polite">A strong start</span>
+<button type="button" aria-label="Next scene" id="next">Next</button>
+</div>
+</div>
+</main>
+</div>
+<section id="tour" class="wrap tour">
+<div class="examples">
+<div class="phone"><img loading="lazy" src="assets/inspect.webp" id="screen" width="780" height="1688" alt="Sleep stages with a selected REM interval"></div>
+<small>Android preview · Sample readings</small>
+</div>
+<div class="stories">
+<h2>From last night<br>to <em>your next move.</em></h2>
+<details open data-img="inspect" data-alt="Sleep stages with a selected REM interval">
+<summary>Read your night</summary>
+<p>Slide across awake, REM, light and deep sleep to inspect each stretch. Compare your night with your usual range when enough stages are shared.</p>
+</details>
+<details data-img="debt" data-alt="Seven nights of sleep debt and bedtime shifts">
+<summary>See your sleep debt</summary>
+<p>See how far you fell short of your goal over seven nights. Longer nights offset shorter ones. Missing nights stay blank. Tap your goal to edit it and save when you’re ready.</p>
+</details>
+<details data-img="ready" data-alt="Readiness calculation with recovery, recorded strain and an energy check-in">
+<summary>See what changed your readiness</summary>
+<p>Start with recovery, then see how recorded strain and your energy check-in change the estimate. Tap the arc for the calculation.</p>
+</details>
+<details data-img="journal" data-alt="Daily habit targets and actual responses">
+<summary>Track the habits you care about</summary>
+<p>Tap a habit to see what counts. Set a target, log what happened and compare the result. Skipped days don’t count toward your target.</p>
+</details>
+<details data-img="train" data-alt="Choose calisthenics, running or football and follow a 20-minute session">
+<summary>Train for 20 minutes</summary>
+<p>Pick calisthenics, running or football. Set your level, follow the timer and see your practice streak on the calendar. Training works without a wearable.</p>
+</details>
+</div>
+</section>
+<section id="get">
+<div class="wrap">
+<h2>Choose your <em>device.</em></h2>
+<p class="sub">Free to use. Open source under the MIT license.</p>
+<div class="platform">
+<h3>Android</h3><p>Android 9 or later. Link a compatible source in Health Connect to see your readings.</p>
+<div><a class="cta" href="https://github.com/akshayexplores/air-insights/releases/download/v0.4.0/Air-Insights-0.4.0.apk">Download APK</a>
+<a class="extra" href="https://github.com/akshayexplores/air-insights/releases/tag/v0.4.0">v0.4.0 · Release notes &amp; checksum</a></div>
+</div>
+<div class="platform">
+<h3>iPhone</h3><p>iOS 17 or later with Apple Health. Developer preview. Requires a Mac, Xcode and HealthKit signing. Public iPhone installation is pending.</p>
+<div><a class="cta secondary" id="apple" href="https://github.com/akshayexplores/air-insights/releases/download/v0.4.0/AirInsights-iOS.zip">Get Xcode project</a>
+<a class="extra" href="https://github.com/akshayexplores/air-insights/tree/main/ios">iOS build instructions</a><a class="extra" href="https://github.com/akshayexplores/air-insights/releases/download/v0.4.0/AirInsights-Simulator.zip">Download for Xcode Simulator</a></div>
+</div>
+</div>
+</section>
+<section id="questions" class="wrap faq">
+<h2>Good to <em>know.</em></h2>
+<div>
+<details><summary>Do I need a specific watch?</summary><p>Use a device or app that writes compatible records to Health Connect on Android or Apple Health on iPhone. Connect your source first, then give Air Insights read access to the metrics you want. Some trackers share only a subset of their data.</p></details>
+<details><summary>How do I install the Android app?</summary><p>Download the APK on your phone and open it. If Android asks, allow installation from that browser or file manager. You can switch the permission off again after installing. Future releases are available on GitHub.</p></details>
+<details><summary>Where does my data go?</summary><p>Air Insights processes readings and saves your journal on your phone. It has no account service or advertising trackers. Your connected health apps have their own sync settings. Only add a widget if you’re comfortable showing your scores on the home screen.</p></details>
+<details><summary>Why is a score missing?</summary><p>Missing stages, short recording periods or a new baseline can leave a score blank. Recovery needs enough prior heart readings plus a sleep score. These are estimates for planning your day, not a medical assessment.</p></details>
+<details><summary>What does fitness age mean?</summary><p>See which age group’s median aerobic fitness is closest to yours. Choose your age and reference group, then use VO₂ max readings from at least three days in the last 28. This comparison uses US treadmill data for ages 20–79. It cannot measure biological age.</p></details>
+<details><summary>Can I see how the scores work?</summary><p>Yes. The <a href="https://github.com/akshayexplores/air-insights#how-the-scores-work">scoring guide</a> and source code are public. You can also report a problem or suggest a change on GitHub. Keep personal health information out of public issues.</p></details>
+</div>
+</section>
+<footer class="wrap"><a href="#home" class="brand"><img width="35" height="35" src="assets/icon.png" alt="">Air Insights</a><a href="https://github.com/akshayexplores/air-insights/blob/main/LICENSE">MIT License</a><a href="https://github.com/akshayexplores/air-insights">Source code</a></footer>
+</body></html>
