@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    style="@style/AirWidgetFrame">
+    <ImageView
+        android:id="@+id/scene"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        style="@style/AirWidgetScene"
+        android:src="@drawable/ridge" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        style="@style/AirWidgetOverlay"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp">
+        <ImageView
+            android:id="@+id/readiness_arc"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter" />
+        <TextView
+            android:id="@+id/readiness_value"
+            style="@style/AirWidgetNumber"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginTop="-12dp"
+            android:autoSizeMaxTextSize="37sp"
+            android:fontFamily="sans-serif-light" />
+        <TextView
+            style="@style/AirWidgetType"
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:letterSpacing="0.14"
+            android:text="@string/air_readiness" />
+    </LinearLayout>
+</FrameLayout>

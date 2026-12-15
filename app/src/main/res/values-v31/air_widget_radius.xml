@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="air_widget_radius">@android:dimen/system_app_widget_background_radius</dimen>
+    <style name="AirWidgetFrame">
+        <item name="android:background">@drawable/air_widget_base</item>
+        <item name="android:clipToOutline">true</item>
+    </style>
+    <style name="AirWidgetScene">
+        <item name="android:scaleType">centerCrop</item>
+    </style>
+    <style name="AirWidgetOverlay">
+        <item name="android:background">@drawable/air_widget_shade</item>
+    </style>
+</resources>

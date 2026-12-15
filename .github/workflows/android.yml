@@ -1,0 +1,26 @@
+name: Check Android
+on:
+  workflow_dispatch:
+  push:
+    paths: ['app/**', 'gradle/**', '*.gradle.kts', '.github/workflows/android.yml']
+  pull_request:
+    paths: ['app/**', 'gradle/**', '*.gradle.kts', '.github/workflows/android.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - run: ./gradlew testDebugUnitTest assembleRelease lintRelease

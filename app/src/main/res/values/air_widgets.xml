@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="air_widget_readiness_name">Air Insights · Readiness</string>
+    <string name="air_widget_readiness_description">Your readiness estimate on a 0–100 arc. Tap for the signals behind it.</string>
+    <string name="air_readiness">READINESS</string>
+    <string name="air_widget_name">Air Insights · Today</string>
+    <string name="air_widget_compact_name">Air Insights · Compact</string>
+    <string name="air_widget_description">Recovery, sleep and strain on your daily landscape. Tap a score for details.</string>
+    <string name="air_widget_compact_description">Recovery, sleep and strain in one row over your daily landscape.</string>
+    <string name="air_widget_recovery">Recovery</string>
+    <string name="air_widget_sleep">Sleep</string>
+    <string name="air_widget_strain">Strain</string>
+    <string name="air_widget_empty">—</string>
+    <dimen name="air_widget_radius">22dp</dimen>
+    <style name="AirWidgetType">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">#FFFAF0</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:shadowColor">#B0000000</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">9sp</item>
+        <item name="android:autoSizeMaxTextSize">12sp</item>
+        <item name="android:autoSizeStepGranularity">1sp</item>
+    </style>
+    <style name="AirWidgetNumber" parent="AirWidgetType">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:text">@string/air_widget_empty</item>
+        <item name="android:autoSizeMinTextSize">13sp</item>
+        <item name="android:autoSizeMaxTextSize">23sp</item>
+    </style>
+    <!-- Older launchers receive the clipped, shaded scene as a single bitmap. -->
+    <style name="AirWidgetFrame" />
+    <style name="AirWidgetOverlay" />
+    <style name="AirWidgetScene">
+        <item name="android:scaleType">fitXY</item>
+    </style>
+</resources>

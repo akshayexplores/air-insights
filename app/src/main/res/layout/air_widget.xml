@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    style="@style/AirWidgetFrame">
+    <ImageView
+        android:id="@+id/scene"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        style="@style/AirWidgetScene"
+        android:src="@drawable/ridge" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        style="@style/AirWidgetOverlay"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingHorizontal="6dp">
+        <LinearLayout
+            android:id="@+id/recovery"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="60dp">
+                <ImageView
+                    android:id="@+id/recovery_ring"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:src="@drawable/air_widget_track" />
+                <TextView
+                    android:id="@+id/recovery_value"
+                    style="@style/AirWidgetNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="6dp" />
+            </FrameLayout>
+            <TextView
+                style="@style/AirWidgetType"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:layout_marginTop="2dp"
+                android:text="@string/air_widget_recovery"
+                android:textColor="#A2F6D8" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/sleep"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="60dp">
+                <ImageView
+                    android:id="@+id/sleep_ring"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:src="@drawable/air_widget_track" />
+                <TextView
+                    android:id="@+id/sleep_value"
+                    style="@style/AirWidgetNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="6dp" />
+            </FrameLayout>
+            <TextView
+                style="@style/AirWidgetType"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:layout_marginTop="2dp"
+                android:text="@string/air_widget_sleep"
+                android:textColor="#B7E6FF" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/strain"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="60dp">
+                <ImageView
+                    android:id="@+id/strain_ring"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:src="@drawable/air_widget_track" />
+                <TextView
+                    android:id="@+id/strain_value"
+                    style="@style/AirWidgetNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="6dp" />
+            </FrameLayout>
+            <TextView
+                style="@style/AirWidgetType"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:layout_marginTop="2dp"
+                android:text="@string/air_widget_strain"
+                android:textColor="#FFDBAE" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,8 @@
+Air Insights is released under the MIT License. See LICENSE.txt.
+
+This app uses AndroidX (including Compose and Health Connect), Kotlin,
+kotlinx.coroutines and Material icons. These projects are distributed
+under the Apache License, Version 2.0. See Apache-2.0.txt.
+AndroidX and Material icons are projects of Google and contributors.
+Kotlin and kotlinx.coroutines are projects of JetBrains and contributors.
+Bundled software retains its respective notices and licenses.
