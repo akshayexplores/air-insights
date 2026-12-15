@@ -30,3 +30,74 @@ final class MetricsTests: XCTestCase {
         XCTAssertEqual(busy.readiness, 49)
     }
 }
+
+extension MetricsTests {
+    private func piece(_ first: Int, _ last: Int, _ stage: Stage = .light) -> Segment {
+        Segment(start:today.addingTimeInterval(Double(first)*60),
+                end:today.addingTimeInterval(Double(last)*60),stage:stage,source:"Test")
+    }
+
+    func testStagesContinueSleepButWakesAndGapsBreakIt() {
+        let full = Night(parts:[piece(0,10),piece(10,20,.deep)]).components(goalMinutes:20)
+        XCTAssertEqual(full?.score, 100)
+        XCTAssertEqual(full?.continuity, 1)
+        let gap = Night(parts:[piece(0,10),piece(11,21)]).components(goalMinutes:20)
+        XCTAssertEqual(gap?.efficiency, 1)
+        XCTAssertEqual(gap?.continuity, 0.5)
+        XCTAssertEqual(gap?.score, 93)
+        let wake = Night(parts:[piece(0,10),piece(10,11,.awake),piece(11,21)]).components(goalMinutes:20)
+        XCTAssertEqual(wake?.goal, 1)
+        XCTAssertEqual(wake?.efficiency, 20.0 / 21)
+        XCTAssertEqual(wake?.score, 91)
+    }
+
+    func testInvalidNightsAndCoverageBoundary() {
+        XCTAssertNil(Night(parts:[]).components(goalMinutes:480))
+        XCTAssertNil(Night(parts:[piece(0,20,.awake)]).components(goalMinutes:480))
+        XCTAssertNil(Night(parts:[piece(3,0)]).components(goalMinutes:480))
+        XCTAssertNil(Night(parts:[piece(0,100)]).components(goalMinutes:0))
+        XCTAssertNil(Night(parts:[piece(0,20),piece(10,100)]).components(goalMinutes:480))
+        XCTAssertNil(Night(parts:[piece(0,20),piece(26,100)]).components(goalMinutes:100))
+        XCTAssertEqual(Night(parts:[piece(0,20),piece(25,100)]).components(goalMinutes:100)?.score,95)
+    }
+
+    func testMedianIgnoresOutlierAndExcludesCurrentDay() {
+        var readings: [Date:Double] = [today: 400, today.shifted(-15):1]
+        for (i,v) in [50,55,60,65,350].enumerated() {
+            readings[today.shifted(-i-1)] = Double(v)
+        }
+        XCTAssertEqual(Metrics.baseline(readings,date:today),60)
+        readings[today.shifted(-14)] = 58
+        XCTAssertEqual(Metrics.baseline(readings,date:today),59)
+        readings[today.shifted(-1)] = .nan
+        readings[today.shifted(-2)] = -1
+        XCTAssertNil(Metrics.baseline(readings,date:today))
+    }
+
+    func testDebtUsesFiveScoredDatesAndCreditsLongerSleep() {
+        var metrics = Metrics()
+        for ago in [0,1,2,3,7] { metrics.sleep[today.shifted(-ago)] = Night(parts:[piece(0,450)]) }
+        metrics.sleep[today.shifted(-5)] = Night(parts:[piece(0,20),piece(100,460)])
+        let tooFew = metrics.debt(through:today,goal:480)
+        XCTAssertEqual(tooFew.count,4)
+        XCTAssertNil(tooFew.minutes)
+        metrics.sleep[today.shifted(-6)] = Night(parts:[piece(0,540)])
+        let partial = metrics.debt(through:today,goal:480)
+        XCTAssertEqual(partial.count,5)
+        XCTAssertEqual(partial.minutes,60)
+        XCTAssertEqual(partial.differences.first ?? nil,-60)
+        metrics.sleep[today.shifted(-4)] = Night(parts:[piece(0,570)])
+        XCTAssertEqual(metrics.debt(through:today,goal:480).minutes,0)
+    }
+
+    func testSleepQualityAndSignalCoverageFlowIntoRecovery() {
+        var metrics = Metrics(sleep:[today:Night(parts:[piece(0,240),piece(240,360,.awake),piece(360,600)])])
+        for ago in 0...5 { metrics.pulse[today.shifted(-ago)] = 55 }
+        for i in 0..<10 { metrics.minutes[today.addingTimeInterval(Double(i)*60)] = 65 }
+        let scores = metrics.scores(on:today,goal:480,low:false)
+        XCTAssertEqual(scores.sleep,95)
+        XCTAssertEqual(scores.recovery,80)
+        XCTAssertEqual(scores.limited,true)
+        XCTAssertEqual(scores.sparseStrain,true)
+    }
+}

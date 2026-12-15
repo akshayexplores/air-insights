@@ -31,7 +31,7 @@ jobs:
       - name: Package editable iOS project
         run: |
           mkdir -p AirInsights-iOS
-          cp -R AirInsights Core AirInsights.xcodeproj project.yml Package.swift Tests ../LICENSE AirInsights-iOS/
+          cp -R AirInsights Core AirInsights.xcodeproj project.yml Package.swift Tests README.md ../LICENSE AirInsights-iOS/
           ditto -c -k --keepParent AirInsights-iOS AirInsights-iOS.zip
       - name: Build simulator app
         run: |

@@ -135,6 +135,8 @@ struct Insights: View {
     @EnvironmentObject var log: Journal
     @AppStorage("goal") var goal = 480
     @State var date = Date().day
+    @State private var editingGoal = false
+    @State private var proposedGoal = 480
     var body: some View {
         let m = health.metrics
         let s = m.scores(on:date,goal:goal,low:log.entry(date).energy == "Low")
@@ -147,17 +149,56 @@ struct Insights: View {
                     LabeledContent("Sleep stages", value:m.sleep[date.day].map { minutes($0.asleep) } ?? "—").panel()
                 }
                 VStack(spacing:12) {
+                    LabeledContent("Sleep score",value:s.sleep.map { "\($0) / 100" } ?? "—")
                     LabeledContent("Recovery",value:value(s.recovery))
                     LabeledContent("Resting bpm",value:value(m.pulse[date.day].map { Int($0.rounded()) }))
                     LabeledContent("HRV · SDNN (ms)",value:value(m.hrv[date.day].map { Int($0.rounded()) }))
                     LabeledContent("Strain",value:s.strain.map { String(format:"%.1f / 21",$0) } ?? "—")
                     LabeledContent("Pulse recorded",value:minutes(Double(s.recorded)*60))
                     DisclosureGroup("How scores work") {
-                        Text("Recovery uses 40% HRV, 30% resting pulse and 30% sleep goal. It needs sleep and five prior days of heart data within two weeks. One available heart signal shares equal weight with sleep. Strain weights minutes above resting pulse, with ten sampled minutes required. These estimates depend on coverage.").font(.callout)
+                        Text("Recovery uses 40% HRV, 30% resting pulse and 30% sleep score. Your heart baseline is the median of at least five recorded days in the prior two weeks. One available heart signal shares equal weight with sleep. Strain weights minutes above resting pulse, with ten sampled minutes required. These estimates depend on coverage.").font(.callout)
                     }
-                    if s.limited && s.recovery != nil { Text("Limited recovery estimate").foregroundStyle(.orange) }
+                    if s.limited && s.recovery != nil {
+                        Text("Limited recovery · one heart signal").font(.caption).foregroundStyle(.orange)
+                    }
+                    if s.sparseStrain {
+                        Text("Under 12 hours recorded · strain may be low").font(.caption).foregroundStyle(.orange)
+                    } else if s.strain == nil {
+                        Text("Strain needs resting pulse and ten minutes of readings.").font(.caption).foregroundStyle(.secondary)
+                    }
                 }.panel()
-                Stepper("Sleep goal  " + minutes(Double(goal)*60),value:$goal,in:360...600,step:15)
+                Button {
+                    proposedGoal = goal
+                    editingGoal = true
+                } label: {
+                    HStack {
+                        Text("Sleep goal")
+                        Spacer()
+                        Text(minutes(Double(goal)*60))
+                        Image(systemName:"pencil")
+                    }.panel()
+                }
+                .sheet(isPresented:$editingGoal) {
+                    NavigationStack {
+                        Form {
+                            Stepper(minutes(Double(proposedGoal)*60),value:$proposedGoal,in:360...600,step:15)
+                            Text("Saving recalculates sleep and recovery scores, including earlier nights.")
+                                .font(.footnote)
+                        }
+                        .navigationTitle("Sleep goal")
+                        .toolbar {
+                            ToolbarItem(placement:.cancellationAction) {
+                                Button("Cancel") { editingGoal = false }
+                            }
+                            ToolbarItem(placement:.confirmationAction) {
+                                Button("Save") {
+                                    goal = proposedGoal
+                                    editingGoal = false
+                                }.disabled(goal == proposedGoal)
+                            }
+                        }
+                    }
+                }
                 Text("Workouts").font(.title2)
                 let workouts = m.workouts.filter { $0.start.day == date.day }
                 if workouts.isEmpty { Text("No workouts shared").foregroundStyle(.secondary) }

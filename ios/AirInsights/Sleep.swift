@@ -16,14 +16,24 @@ struct SleepView: View {
     let date:Date
     @EnvironmentObject var health: Health
     @State var selection:Segment?
+    @AppStorage("goal") var goal = 480
     var body: some View {
         ScrollView {
             if let night = health.metrics.sleep[date.day] {
                 let bands = Stage.allCases.filter { band in night.parts.contains { $0.stage == band } }
                 VStack(spacing:16) {
                     Text(date,format:.dateTime.weekday().month().day())
-                    Text(minutes(night.asleep)).font(.largeTitle)
-                    Text("Recorded asleep").font(.caption)
+                    HStack {
+                        VStack {
+                            Text(minutes(night.asleep)).font(.title)
+                            Text("Recorded asleep").font(.caption)
+                        }.frame(maxWidth:.infinity)
+                        Divider().frame(height:36)
+                        VStack {
+                            Text(night.components(goalMinutes:goal).map { "\($0.score) / 100" } ?? "—").font(.title)
+                            Text("Sleep score").font(.caption)
+                        }.frame(maxWidth:.infinity)
+                    }
                     Canvas { context,size in
                         let pitch = size.height / CGFloat(bands.count)
                         var previous:CGPoint?
@@ -67,7 +77,89 @@ struct SleepView: View {
                     }
                     if night.span-night.covered >= 60 { Text("Missing · " + minutes(night.span-night.covered)) }
                 }.panel().padding()
+                if let factors = night.components(goalMinutes:goal) {
+                    Contributors(factors:factors).panel().padding(.horizontal)
+                } else {
+                    Text("Scoring needs at least 95% coverage.").font(.caption).foregroundStyle(.secondary)
+                }
             } else { Text("No sleep shared for this date.").padding() }
+            DebtCard(date:date,debt:health.metrics.debt(through:date,goal:goal)).panel().padding()
         }.navigationTitle("Sleep stages")
+    }
+}
+
+private struct Contributors: View {
+    let factors: SleepComponents
+    var body: some View {
+        VStack(spacing:14) {
+            progress("Goal met", factors.goal, .mint)
+            progress("Efficiency", factors.efficiency, .cyan)
+            progress("Continuity", factors.continuity, .indigo)
+            DisclosureGroup("How sleep is scored") {
+                Text("Goal progress caps at 100%. Multiply it by 60 points plus up to 25 for efficiency and 15 for continuity. Efficiency compares sleep with all recorded time. Continuous stretches of at least 20 minutes get full credit. Shorter ones get proportional credit. Wakes and gaps break a stretch. Stage changes keep it going.")
+                    .font(.callout)
+            }
+        }
+    }
+    private func progress(_ name: String, _ amount: Double, _ color: Color) -> some View {
+        HStack {
+            Text(name).frame(width:94,alignment:.leading)
+            ProgressView(value:amount).tint(color)
+            Text(amount.formatted(.percent.precision(.fractionLength(0))))
+                .monospacedDigit().frame(width:58,alignment:.trailing)
+        }
+    }
+}
+
+private struct DebtCard: View {
+    let date: Date
+    let debt: SleepDebt
+    var body: some View {
+        let largest = max(1, debt.differences.compactMap { $0 }.map { abs($0) }.max() ?? 0)
+        VStack(alignment:.leading,spacing:12) {
+            HStack {
+                Text("Sleep debt").font(.headline)
+                Spacer()
+                Text("\(debt.count)/7 nights").font(.caption).foregroundStyle(.secondary)
+            }
+            if let total = debt.minutes {
+                Text(minutes(Double(total)*60)).font(.largeTitle)
+            } else {
+                Text("Needs five scored nights").foregroundStyle(.secondary)
+            }
+            HStack(spacing:6) {
+                ForEach(debt.differences.indices,id:\.self) { index in
+                    let amount = debt.differences[index]
+                    let day = date.day.shifted(index - 6)
+                    VStack {
+                        ZStack {
+                            Rectangle().fill(Color.secondary.opacity(0.4)).frame(height:1)
+                            if let amount {
+                                let height = max(2,32*abs(amount)/largest)
+                                Capsule().fill(amount > 0 ? Color.orange : Color.mint)
+                                    .frame(width:13,height:height)
+                                    .offset(y:amount > 0 ? height/2 : -height/2)
+                            } else {
+                                Text("—").foregroundStyle(.secondary)
+                            }
+                        }.frame(height:70)
+                        Text(day,format:.dateTime.day()).font(.caption)
+                    }.frame(maxWidth:.infinity)
+                        .accessibilityElement(children:.ignore)
+                        .accessibilityLabel(day.formatted(date:.abbreviated,time:.omitted))
+                        .accessibilityValue(amount.map {
+                            minutes(abs($0)*60) + ($0 > 0 ? " below goal" : " over goal")
+                        } ?? "Missing")
+                }
+            }
+            HStack {
+                Label("Below goal", systemImage:"arrow.down").foregroundStyle(.orange)
+                Spacer()
+                Label("Goal or more", systemImage:"arrow.up").foregroundStyle(.mint)
+            }.font(.caption)
+            DisclosureGroup("How nights balance") {
+                Text("Longer nights offset shorter ones across the seven dates ending here. Missing nights are skipped. Debt stops at zero. This planning estimate uses your saved goal.").font(.callout)
+            }
+        }
     }
 }
