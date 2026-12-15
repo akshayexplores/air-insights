@@ -1,0 +1,46 @@
+name: Build iOS
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test calculations
+        run: swift test
+      - name: Generate Xcode project
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen generate
+      - name: Compile for iPhone without signing
+        run: xcodebuild -project AirInsights.xcodeproj -scheme AirInsights -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package editable iOS project
+        run: |
+          mkdir -p AirInsights-iOS
+          cp -R AirInsights Core AirInsights.xcodeproj project.yml Package.swift Tests ../LICENSE AirInsights-iOS/
+          ditto -c -k --keepParent AirInsights-iOS AirInsights-iOS.zip
+      - name: Build simulator app
+        run: |
+          xcodebuild -project AirInsights.xcodeproj -scheme AirInsights -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          ditto -c -k --keepParent build/Build/Products/Release-iphonesimulator/AirInsights.app AirInsights-Simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AirInsights-iOS-Simulator
+          path: |
+            ios/AirInsights-Simulator.zip
+            ios/AirInsights-iOS.zip
+          if-no-files-found: error

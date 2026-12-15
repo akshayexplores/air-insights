@@ -6,3 +6,13 @@ local.properties
 *.aab
 *.jks
 *.keystore
+.DS_Store
+*.p12
+*.pem
+*.idsig
+*.key
+.env
+.env.*
+keystore.properties
+ios/AirInsights-iOS*/
+ios/AirInsights*.zip
