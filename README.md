@@ -2,7 +2,7 @@
 
 See how you slept, understand recovery and strain, and plan a 20-minute workout. Air Insights processes your readings locally. No subscription, account, cloud backend, advertising or AI service is required. Android has no internet permission.
 
-[Explore Air Insights](https://air-insights.gigglyoffer6.chatgpt.site/) · [Download the Android APK](https://github.com/akshayexplores/air-insights/releases/download/v0.4.0/Air-Insights-0.4.0.apk) · [iPhone developer preview](ios/README.md) · [Release files and checksums](https://github.com/akshayexplores/air-insights/releases/tag/v0.4.0)
+[Explore Air Insights](https://health.akshay.life/) · [Download the Android APK](https://github.com/akshayexplores/air-insights/releases/download/v0.4.0/Air-Insights-0.4.0.apk) · [iPhone developer preview](ios/README.md) · [Release files and checksums](https://github.com/akshayexplores/air-insights/releases/tag/v0.4.0)
 
 ![Air Insights on Android with sample readings](docs/assets/social.png)
 
